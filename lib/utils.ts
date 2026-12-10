@@ -79,14 +79,7 @@ export function getWhatsAppUrl(phone: string, message?: string): string {
   return message ? `${baseUrl}?text=${encodeURIComponent(message)}` : baseUrl;
 }
 
-export function getBookingReminderMessage(
-  customerName: string,
-  dateAr: string,
-  timeLabel: string
-): string {
-  void customerName;
-  void dateAr;
-  void timeLabel;
+export function getBookingReminderMessage(): string {
   return "يلا ي صاحبي دورك جه 💈✂️";
 }
 

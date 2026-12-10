@@ -853,11 +853,7 @@ export default function AdminPage() {
                     href={getWhatsAppUrl(
                       b.customer_phone,
                       b.status === "active" || b.status === "rescheduled"
-                        ? getBookingReminderMessage(
-                            b.customer_name,
-                            formatArabicDate(b.booking_date),
-                            b.time_slot_label
-                          )
+                        ? getBookingReminderMessage()
                         : undefined
                     )}
                     target="_blank"
@@ -1141,11 +1137,7 @@ export default function AdminPage() {
                     <a
                       href={getWhatsAppUrl(
                         b.customer_phone,
-                        getBookingReminderMessage(
-                          b.customer_name,
-                          dayData.formattedDateAr,
-                          slot.label
-                        )
+                        getBookingReminderMessage()
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
