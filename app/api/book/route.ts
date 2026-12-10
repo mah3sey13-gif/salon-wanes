@@ -75,6 +75,20 @@ export async function POST(req: Request) {
       );
     }
 
+    // Prevent duplicate booking for the same phone number on the same day
+    const duplicatePhone = activeBookings.find(
+      (b) => normalizePhoneNumber(b.customer_phone) === normalizedPhone
+    );
+    if (duplicatePhone) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: `عندك حجز بالفعل في نفس اليوم الساعة ${duplicatePhone.time_slot_label}، ماينفعش تحجز أكتر من ميعاد في نفس اليوم.`,
+        },
+        { status: 400 }
+      );
+    }
+
     const newPosition = activeBookings.length + 1;
     const newBooking: Booking = {
       id: "bk_" + Date.now().toString(36) + Math.random().toString(36).substring(2, 6),

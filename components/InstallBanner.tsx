@@ -108,7 +108,7 @@ export default function InstallBanner() {
             <div className="relative w-14 h-14 rounded-xl overflow-hidden shadow-lg border border-emerald-500/30 flex-shrink-0 bg-black">
               <img
                 src="/icon-192.png"
-                alt="تطبيق salon wanes"
+                alt="تطبيق صالون ونيس"
                 className="w-full h-full object-cover"
                 onError={(e) => {
                   // Fallback if image fails to load
@@ -120,7 +120,7 @@ export default function InstallBanner() {
             {/* Info */}
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-1.5">
-                <span className="font-bold text-sm text-white truncate">تطبيق salon wanes</span>
+                <span className="font-bold text-sm text-white truncate">تطبيق صالون ونيس</span>
                 <span className="inline-flex items-center gap-0.5 text-[10px] bg-emerald-500/20 text-emerald-400 px-1.5 py-0.5 rounded-full font-medium border border-emerald-500/30">
                   <Sparkles className="w-2.5 h-2.5" />
                   مجاني
@@ -165,10 +165,10 @@ export default function InstallBanner() {
             <div className="flex items-center justify-between pb-3 border-b border-zinc-800">
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-lg overflow-hidden border border-emerald-500/30 bg-black flex-shrink-0">
-                  <img src="/icon-192.png" alt="salon wanes" className="w-full h-full object-cover" />
+                  <img src="/icon-192.png" alt="صالون ونيس" className="w-full h-full object-cover" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-sm text-white">تثبيت تطبيق salon wanes على الآيفون</h3>
+                  <h3 className="font-bold text-sm text-white">تثبيت تطبيق صالون ونيس على الآيفون</h3>
                   <p className="text-[11px] text-zinc-400">في ثانيتين فقط وبدون App Store</p>
                 </div>
               </div>

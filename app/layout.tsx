@@ -10,9 +10,9 @@ const cairo = Cairo({
 });
 
 export const metadata: Metadata = {
-  title: "salon wanes | احجز دورك يا صاحبي",
+  title: "صالون ونيس | احجز دورك يا صاحبي",
   description: "تطبيق حجز طابور صالون الحلاقة ونيس - احجز دورك بضغطة واحدة من موبايلك بدون تعقيد.",
-  keywords: ["ونيس", "salon wanes", "صالون حلاقة", "حجز طابور", "حلاقة رجالي", "مصر"],
+  keywords: ["ونيس", "صالون ونيس", "صالون حلاقة", "حجز طابور", "حلاقة رجالي", "مصر"],
   manifest: "/manifest.json",
   icons: {
     icon: "/icon-192.png",
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "salon wanes",
+    title: "صالون ونيس",
   },
 };
 

@@ -44,7 +44,7 @@ const SEED_FILE = path.join(process.cwd(), "data", "salon.json");
 export const DEFAULT_DB: SalonDatabase = {
   admin_pin: "1991",
   phone_number: "01018375275",
-  salon_name: "salon wanes",
+  salon_name: "صالون ونيس",
   bookings: [],
   day_settings: {},
   announcements: [],

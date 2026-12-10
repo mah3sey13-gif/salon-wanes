@@ -64,7 +64,7 @@ export default function HomePage() {
         <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-zinc-900 border border-zinc-800 shadow-inner mb-2 text-emerald-400">
           <Scissors className="w-7 h-7 transform -scale-x-100" />
         </div>
-        <h1 className="text-4xl font-extrabold tracking-tight text-white">salon wanes</h1>
+        <h1 className="text-4xl font-extrabold tracking-tight text-white">صالون ونيس</h1>
         <p className="text-zinc-400 text-sm md:text-base font-medium">احجز ميعادك يا صاحبي بالساعة</p>
       </header>
 

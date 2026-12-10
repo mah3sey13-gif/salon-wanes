@@ -37,7 +37,7 @@ export default function AppDownloadButtons() {
         <div className="text-center mb-3.5 space-y-1">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>تطبيق salon wanes الرسمي</span>
+            <span>تطبيق صالون ونيس الرسمي</span>
           </div>
           <h4 className="font-bold text-white text-sm">نزّل التطبيق على تليفونك لحجز أسرع</h4>
         </div>
@@ -100,10 +100,10 @@ export default function AppDownloadButtons() {
             <div className="flex items-center justify-between pb-3 border-b border-zinc-800">
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-lg overflow-hidden border border-emerald-500/30 bg-black flex items-center justify-center flex-shrink-0">
-                  <img src="/icon-192.png" alt="salon wanes" className="w-full h-full object-cover" />
+                  <img src="/icon-192.png" alt="صالون ونيس" className="w-full h-full object-cover" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-sm text-white">تثبيت تطبيق salon wanes للآيفون</h3>
+                  <h3 className="font-bold text-sm text-white">تثبيت تطبيق صالون ونيس للآيفون</h3>
                   <p className="text-[11px] text-zinc-400">تثبيت مباشر كملف رسمي بدون متجر</p>
                 </div>
               </div>
@@ -157,7 +157,7 @@ export default function AppDownloadButtons() {
                     اضغط <span className="text-emerald-400 font-bold">"تثبيت" (Install)</span>
                   </p>
                   <p className="text-[11px] text-zinc-400 mt-0.5">
-                    مبروك! 🎉 التطبيق هينزل على شاشة موبايلك الرئيسية بأيقونة salon wanes.
+                    مبروك! 🎉 التطبيق هينزل على شاشة موبايلك الرئيسية بأيقونة صالون ونيس.
                   </p>
                 </div>
               </div>
@@ -185,10 +185,10 @@ export default function AppDownloadButtons() {
             <div className="flex items-center justify-between pb-3 border-b border-zinc-800">
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-lg overflow-hidden border border-emerald-500/30 bg-black flex items-center justify-center flex-shrink-0">
-                  <img src="/icon-192.png" alt="salon wanes" className="w-full h-full object-cover" />
+                  <img src="/icon-192.png" alt="صالون ونيس" className="w-full h-full object-cover" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-sm text-white">تثبيت تطبيق salon wanes للأندرويد</h3>
+                  <h3 className="font-bold text-sm text-white">تثبيت تطبيق صالون ونيس للأندرويد</h3>
                   <p className="text-[11px] text-zinc-400">تثبيت فوري وخفيف على جهازك</p>
                 </div>
               </div>

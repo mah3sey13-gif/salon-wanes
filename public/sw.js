@@ -1,4 +1,4 @@
-// Service Worker for salon wanes PWA
+// Service Worker for صالون ونيس PWA
 const CACHE_NAME = "salon-wanes-v1";
 const OFFLINE_URL = "/";
 

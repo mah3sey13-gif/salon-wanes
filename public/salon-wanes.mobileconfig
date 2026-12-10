@@ -14,11 +14,11 @@ iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
             <key>IsRemovable</key>
             <true/>
             <key>Label</key>
-            <string>salon wanes</string>
+            <string>صالون ونيس</string>
             <key>PayloadDescription</key>
-            <string>أيقونة تطبيق salon wanes للشاشة الرئيسية</string>
+            <string>أيقونة تطبيق صالون ونيس للشاشة الرئيسية</string>
             <key>PayloadDisplayName</key>
-            <string>salon wanes</string>
+            <string>صالون ونيس</string>
             <key>PayloadIdentifier</key>
             <string>com.salonwanes.webclip</string>
             <key>PayloadType</key>
@@ -34,13 +34,13 @@ iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
         </dict>
     </array>
     <key>PayloadDescription</key>
-    <string>تثبيت تطبيق salon wanes الرسمي على شاشة الآيفون</string>
+    <string>تثبيت تطبيق صالون ونيس الرسمي على شاشة الآيفون</string>
     <key>PayloadDisplayName</key>
-    <string>salon wanes</string>
+    <string>صالون ونيس</string>
     <key>PayloadIdentifier</key>
     <string>com.salonwanes.profile</string>
     <key>PayloadOrganization</key>
-    <string>salon wanes</string>
+    <string>صالون ونيس</string>
     <key>PayloadRemovalDisallowed</key>
     <false/>
     <key>PayloadType</key>

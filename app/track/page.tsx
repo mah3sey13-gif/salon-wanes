@@ -232,7 +232,7 @@ export default function TrackPage() {
                       <div className="text-4xl md:text-5xl font-black text-emerald-400 pt-1">
                         {item.time_slot_label || `الدور #${item.queue_position}`}
                       </div>
-                      <p className="text-xs text-emerald-300/80 pt-1">ميعادك مؤكد في salon wanes</p>
+                      <p className="text-xs text-emerald-300/80 pt-1">ميعادك مؤكد في صالون ونيس</p>
                     </>
                   )}
                 </div>

@@ -67,7 +67,7 @@ export function isValidEgyptianPhone(phone: string): boolean {
   return /^01[0125][0-9]{8}$/.test(normalized) || /^\d{11}$/.test(normalized);
 }
 
-export function getWhatsAppUrl(phone: string): string {
+export function getWhatsAppUrl(phone: string, message?: string): string {
   const norm = normalizePhoneNumber(phone);
   let clean = norm.replace(/\D/g, "");
   if (clean.startsWith("0")) {
@@ -75,7 +75,19 @@ export function getWhatsAppUrl(phone: string): string {
   } else if (!clean.startsWith("20") && clean.length === 10) {
     clean = "20" + clean;
   }
-  return `https://wa.me/${clean}`;
+  const baseUrl = `https://wa.me/${clean}`;
+  return message ? `${baseUrl}?text=${encodeURIComponent(message)}` : baseUrl;
+}
+
+export function getBookingReminderMessage(
+  customerName: string,
+  dateAr: string,
+  timeLabel: string
+): string {
+  void customerName;
+  void dateAr;
+  void timeLabel;
+  return "يلا ي صاحبي دورك جه 💈✂️";
 }
 
 export interface DayInfo {
