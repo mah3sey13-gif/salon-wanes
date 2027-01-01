@@ -1,5 +1,5 @@
 // Service Worker for صالون ونيس PWA
-const CACHE_NAME = "salon-wanes-v1";
+const CACHE_NAME = "salon-wanes-v2";
 const OFFLINE_URL = "/";
 
 self.addEventListener("install", (event) => {
