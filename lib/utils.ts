@@ -80,7 +80,7 @@ export function getWhatsAppUrl(phone: string, message?: string): string {
 }
 
 export function getBookingReminderMessage(): string {
-  return "يلا ي صاحبي دورك جه 💈✂️";
+  return "يلا ي صاحبي دورك جه ❤️";
 }
 
 export const SALON_PAYMENT_NUMBER = "01018375275";
