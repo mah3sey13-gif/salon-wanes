@@ -83,6 +83,20 @@ export function getBookingReminderMessage(): string {
   return "يلا ي صاحبي دورك جه 💈✂️";
 }
 
+export const SALON_PAYMENT_NUMBER = "01018375275";
+
+export const PAYMENT_METHODS = [
+  { id: "cash", label: "كاش في الصالون", shortLabel: "كاش" },
+  { id: "vodafone_cash", label: "فودافون كاش", shortLabel: "فودافون كاش" },
+  { id: "instapay", label: "إنستا باي (InstaPay)", shortLabel: "إنستا باي" },
+  { id: "visa", label: "فيزا (عند الحضور)", shortLabel: "فيزا" },
+] as const;
+
+export function getPaymentMethodLabel(method?: string): string {
+  const found = PAYMENT_METHODS.find((m) => m.id === method);
+  return found ? found.label : "كاش في الصالون";
+}
+
 export interface DayInfo {
   date: string;
   dayOfWeek: number;

@@ -1,13 +1,19 @@
 import { NextResponse } from "next/server";
-import { getDb, saveDb, MAX_CAPACITY, Booking } from "@/lib/db";
-import { isValidEgyptianPhone, normalizePhoneNumber, isWithinSevenDaysWindow, TIME_SLOTS } from "@/lib/utils";
+import { getDb, saveDb, MAX_CAPACITY, Booking, PaymentMethod } from "@/lib/db";
+import {
+  isValidEgyptianPhone,
+  normalizePhoneNumber,
+  isWithinSevenDaysWindow,
+  TIME_SLOTS,
+  PAYMENT_METHODS,
+} from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const { bookingDate, timeSlot, customerName, customerPhone } = body;
+    const { bookingDate, timeSlot, customerName, customerPhone, paymentMethod, paymentReference } = body;
 
     const trimmedName = (customerName || "").trim();
     const normalizedPhone = normalizePhoneNumber(customerPhone || "");
@@ -89,6 +95,13 @@ export async function POST(req: Request) {
       );
     }
 
+    const validMethod = PAYMENT_METHODS.some((m) => m.id === paymentMethod)
+      ? (paymentMethod as PaymentMethod)
+      : "cash";
+    const trimmedRef = (paymentReference || "").trim();
+    const paymentStatus =
+      validMethod === "vodafone_cash" || validMethod === "instapay" ? "pending" : "pay_at_salon";
+
     const newPosition = activeBookings.length + 1;
     const newBooking: Booking = {
       id: "bk_" + Date.now().toString(36) + Math.random().toString(36).substring(2, 6),
@@ -99,6 +112,9 @@ export async function POST(req: Request) {
       customer_phone: normalizedPhone,
       queue_position: newPosition,
       status: "active",
+      payment_method: validMethod,
+      payment_status: paymentStatus,
+      ...(trimmedRef ? { payment_reference: trimmedRef } : {}),
       created_at: new Date().toISOString(),
     };
 

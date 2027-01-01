@@ -15,11 +15,13 @@ import {
   PhoneCall,
   Home,
   MessageCircle,
+  Wallet,
 } from "lucide-react";
 import {
   formatArabicDate,
   isValidEgyptianPhone,
   normalizePhoneNumber,
+  getPaymentMethodLabel,
 } from "@/lib/utils";
 
 interface TrackedBooking {
@@ -31,6 +33,9 @@ interface TrackedBooking {
   customer_phone: string;
   queue_position: number;
   status: "active" | "rescheduled" | "completed" | "cancelled";
+  payment_method?: string;
+  payment_status?: string;
+  payment_reference?: string;
   is_day_closed?: boolean;
   day_close_reason?: string | null;
 }
@@ -268,6 +273,25 @@ export default function TrackPage() {
                     </div>
                   )}
                 </div>
+
+                {/* Payment Badge */}
+                {item.payment_method && (
+                  <div className="flex items-center justify-center gap-2 flex-wrap">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-zinc-800/80 text-zinc-200 border border-zinc-700">
+                      <Wallet className="w-3.5 h-3.5 text-emerald-400" />
+                      <span>{getPaymentMethodLabel(item.payment_method)}</span>
+                    </span>
+                    {item.payment_status === "paid" ? (
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-950/70 text-emerald-300 border border-emerald-700/50">
+                        تم تأكيد الدفع ✓
+                      </span>
+                    ) : item.payment_status === "pending" ? (
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-950/70 text-amber-300 border border-amber-700/50">
+                        في انتظار تأكيد التحويل
+                      </span>
+                    ) : null}
+                  </div>
+                )}
 
                 {/* Contact Box */}
                 <div className="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/50 space-y-2.5 text-center text-xs text-zinc-400 shadow-sm">

@@ -2,6 +2,9 @@ import fs from "fs";
 import path from "path";
 import { TIME_SLOTS } from "./utils";
 
+export type PaymentMethod = "cash" | "vodafone_cash" | "instapay" | "visa";
+export type PaymentStatus = "pending" | "paid" | "pay_at_salon";
+
 export interface Booking {
   id: string;
   booking_date: string;
@@ -11,6 +14,9 @@ export interface Booking {
   customer_phone: string;
   queue_position: number;
   status: "active" | "rescheduled" | "completed" | "cancelled";
+  payment_method?: PaymentMethod;
+  payment_status?: PaymentStatus;
+  payment_reference?: string;
   admin_notes?: string;
   created_at: string;
 }

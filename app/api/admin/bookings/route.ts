@@ -171,6 +171,17 @@ export async function PATCH(req: Request) {
       return NextResponse.json({ success: true });
     }
 
+    if (action === "confirm_payment") {
+      const { id } = body;
+      const booking = db.bookings.find((b) => b.id === id);
+      if (!booking) {
+        return NextResponse.json({ success: false, error: "الحجز غير موجود" }, { status: 404 });
+      }
+      booking.payment_status = "paid";
+      await saveDb(db);
+      return NextResponse.json({ success: true });
+    }
+
     return NextResponse.json({ success: false, error: "Action غير معروف" }, { status: 400 });
   } catch (error) {
     console.error("Error updating bookings:", error);

@@ -37,6 +37,7 @@ import {
   DAY_NAMES_AR,
   getWhatsAppUrl,
   getBookingReminderMessage,
+  getPaymentMethodLabel,
 } from "@/lib/utils";
 
 interface DayTabItem {
@@ -58,6 +59,9 @@ interface BookingItem {
   customer_phone: string;
   queue_position: number;
   status: "active" | "rescheduled" | "completed" | "cancelled";
+  payment_method?: string;
+  payment_status?: string;
+  payment_reference?: string;
   admin_notes?: string;
 }
 
@@ -262,6 +266,26 @@ export default function AdminPage() {
         refreshDaysTabs();
       } else {
         showToast(data.error || "فشل في تحديث الحالة", true);
+      }
+    } catch {
+      showToast("حدث خطأ في الاتصال", true);
+    }
+  };
+
+  // Confirm payment
+  const handleConfirmPayment = async (id: string) => {
+    try {
+      const res = await fetch("/api/admin/bookings", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "confirm_payment", id }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        showToast("تم تأكيد الدفع بنجاح 💳✅");
+        fetchDayBookings(selectedDate);
+      } else {
+        showToast(data.error || "فشل في تأكيد الدفع", true);
       }
     } catch {
       showToast("حدث خطأ في الاتصال", true);
@@ -1159,6 +1183,29 @@ export default function AdminPage() {
                   </div>
                 </div>
 
+                {b.payment_method && (
+                  <div className="flex items-center gap-2 flex-wrap text-xs">
+                    <span className="px-2.5 py-1 rounded-lg bg-zinc-800/80 text-zinc-200 border border-zinc-700 font-semibold">
+                      💳 {getPaymentMethodLabel(b.payment_method)}
+                    </span>
+                    {b.payment_status === "paid" && (
+                      <span className="px-2.5 py-1 rounded-lg bg-emerald-950/70 text-emerald-300 border border-emerald-700/50 font-semibold">
+                        تم الدفع ✓
+                      </span>
+                    )}
+                    {b.payment_status === "pending" && (
+                      <span className="px-2.5 py-1 rounded-lg bg-amber-950/70 text-amber-300 border border-amber-700/50 font-semibold">
+                        في انتظار تأكيد التحويل
+                      </span>
+                    )}
+                    {b.payment_reference && (
+                      <span className="px-2.5 py-1 rounded-lg bg-zinc-950 text-zinc-400 border border-zinc-800 font-mono">
+                        مرجع: {b.payment_reference}
+                      </span>
+                    )}
+                  </div>
+                )}
+
                 {b.admin_notes && (
                   <div className="text-xs text-zinc-400 bg-zinc-950/60 p-2 rounded-lg border border-zinc-800/40">
                     📝 {b.admin_notes}
@@ -1167,6 +1214,14 @@ export default function AdminPage() {
 
                 {/* Actions Bar */}
                 <div className="flex items-center justify-end pt-2 border-t border-zinc-800/60 gap-1.5 flex-wrap">
+                  {b.payment_status === "pending" && (
+                    <button
+                      onClick={() => handleConfirmPayment(b.id)}
+                      className="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-xs"
+                    >
+                      <span>تأكيد الدفع 💳</span>
+                    </button>
+                  )}
                   <button
                     onClick={() => handleUpdateStatus(b.id, "completed")}
                     className="px-3 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-xs"

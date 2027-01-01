@@ -14,6 +14,10 @@ import {
   CheckCircle2,
   Clock,
   MessageCircle,
+  Wallet,
+  Copy,
+  Check,
+  CreditCard,
 } from "lucide-react";
 import {
   formatArabicDate,
@@ -21,6 +25,9 @@ import {
   normalizePhoneNumber,
   isWithinSevenDaysWindow,
   TIME_SLOTS,
+  PAYMENT_METHODS,
+  SALON_PAYMENT_NUMBER,
+  getPaymentMethodLabel,
 } from "@/lib/utils";
 
 interface SlotItem {
@@ -38,6 +45,9 @@ interface BookingResult {
   customer_phone: string;
   booking_date: string;
   status: string;
+  payment_method?: string;
+  payment_status?: string;
+  payment_reference?: string;
 }
 
 export default function BookDatePage() {
@@ -48,6 +58,9 @@ export default function BookDatePage() {
   const [selectedSlot, setSelectedSlot] = useState<string>("");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [paymentMethod, setPaymentMethod] = useState<string>("cash");
+  const [paymentReference, setPaymentReference] = useState<string>("");
+  const [copiedNumber, setCopiedNumber] = useState(false);
   const [loading, setLoading] = useState(false);
   const [fetchingSlots, setFetchingSlots] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -122,6 +135,8 @@ export default function BookDatePage() {
           timeSlot: selectedSlot,
           customerName: trimmedName,
           customerPhone: normalizedPhone,
+          paymentMethod,
+          paymentReference: paymentReference.trim() || undefined,
         }),
       });
 
@@ -178,6 +193,17 @@ export default function BookDatePage() {
             <p className="text-xs text-zinc-400 font-mono" dir="ltr">
               {bookingSuccess.customer_phone}
             </p>
+            <div className="pt-2 flex items-center justify-center gap-2 flex-wrap">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-zinc-800 text-zinc-200 border border-zinc-700">
+                <Wallet className="w-3.5 h-3.5 text-emerald-400" />
+                <span>{getPaymentMethodLabel(bookingSuccess.payment_method)}</span>
+              </span>
+              {bookingSuccess.payment_status === "pending" && (
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-950/70 text-amber-300 border border-amber-700/50">
+                  في انتظار تأكيد التحويل
+                </span>
+              )}
+            </div>
           </div>
         </div>
 
@@ -347,6 +373,98 @@ export default function BookDatePage() {
           <p className="text-[11px] text-zinc-500">
             الحلاق هيرن على الرقم ده قبل ميعادك على طول (11 رقم).
           </p>
+        </div>
+
+        {/* Payment Method Selector */}
+        <div className="space-y-3">
+          <label className="block text-sm font-bold text-zinc-200 flex items-center gap-2">
+            <Wallet className="w-4 h-4 text-emerald-400" />
+            <span>طريقة الدفع</span>
+          </label>
+          <div className="grid grid-cols-2 gap-2.5">
+            {PAYMENT_METHODS.map((pm) => {
+              const isSelected = paymentMethod === pm.id;
+              return (
+                <button
+                  key={pm.id}
+                  type="button"
+                  onClick={() => setPaymentMethod(pm.id)}
+                  className={`p-3 rounded-xl border text-right transition flex items-center gap-2.5 cursor-pointer ${
+                    isSelected
+                      ? "bg-emerald-950/60 border-emerald-500 text-white shadow-sm ring-1 ring-emerald-500/40"
+                      : "bg-zinc-900 border-zinc-800 text-zinc-300 hover:border-zinc-700"
+                  }`}
+                >
+                  {pm.id === "visa" ? (
+                    <CreditCard className={`w-4 h-4 shrink-0 ${isSelected ? "text-emerald-400" : "text-zinc-500"}`} />
+                  ) : (
+                    <Wallet className={`w-4 h-4 shrink-0 ${isSelected ? "text-emerald-400" : "text-zinc-500"}`} />
+                  )}
+                  <span className="text-xs font-bold leading-snug">{pm.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {(paymentMethod === "vodafone_cash" || paymentMethod === "instapay") && (
+            <div className="p-4 rounded-2xl bg-emerald-950/25 border border-emerald-500/30 space-y-3 animate-in fade-in">
+              <div className="flex items-center justify-between gap-2">
+                <div className="space-y-0.5">
+                  <p className="text-xs font-bold text-emerald-300">
+                    {paymentMethod === "vodafone_cash"
+                      ? "رقم محفظة فودافون كاش للتحويل:"
+                      : "رقم / حساب إنستا باي للتحويل:"}
+                  </p>
+                  <p className="text-base font-mono font-extrabold text-white" dir="ltr">
+                    {SALON_PAYMENT_NUMBER}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    navigator.clipboard?.writeText(SALON_PAYMENT_NUMBER);
+                    setCopiedNumber(true);
+                    setTimeout(() => setCopiedNumber(false), 2000);
+                  }}
+                  className="px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-bold text-emerald-300 flex items-center gap-1.5 transition cursor-pointer shrink-0"
+                >
+                  {copiedNumber ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-emerald-400" />
+                      <span>تم النسخ</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" />
+                      <span>نسخ</span>
+                    </>
+                  )}
+                </button>
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="block text-[11px] font-semibold text-zinc-300">
+                  رقم المحفظة المحوّل منها أو رقم العملية (اختياري)
+                </label>
+                <input
+                  type="text"
+                  value={paymentReference}
+                  onChange={(e) => setPaymentReference(e.target.value)}
+                  placeholder="مثال: 010xxxxxxxx أو آخر 4 أرقام للتحويل"
+                  className="w-full h-11 px-3.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white placeholder-zinc-500 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500 transition"
+                />
+              </div>
+              <p className="text-[11px] text-zinc-400">
+                حوّل المبلغ على الرقم اللي فوق وونيس هيأكد التحويل من لوحة الإدارة.
+              </p>
+            </div>
+          )}
+
+          {paymentMethod === "visa" && (
+            <div className="p-3 rounded-xl bg-zinc-900/70 border border-zinc-800 text-[11px] text-zinc-400">
+              الدفع بالفيزا / الميزة متاح عند الحضور للصالون على الماكينة.
+            </div>
+          )}
         </div>
 
         <div className="pt-3">
